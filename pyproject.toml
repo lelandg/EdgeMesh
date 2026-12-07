@@ -22,15 +22,15 @@ dependencies = [
     "matplotlib==3.11.2",
     "open3d==0.20.0",
     "trimesh==4.12.2",
-    "pyvista==0.49.2",
+    "pyvista==0.49.3",
     "vtk==9.7.2",
     "keyboard==0.13.5",
     "PyGetWindow==0.0.9; sys_platform == 'win32'",
 ]
 
 [project.optional-dependencies]
-depth = ["torch==2.15.0", "torchvision==0.29.2", "transformers==5.24.0"]
-assistants = ["google-antigravity==0.1.16"]
+depth = ["torch==2.15.0", "torchvision==0.29.2", "transformers==5.24.1"]
+assistants = ["google-antigravity==0.1.24"]
 spacemouse = ["pygame-ce==2.5.8", "hidapi==0.15.0"]
 
 [project.scripts]
