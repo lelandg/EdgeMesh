@@ -1,5 +1,27 @@
 # Dependency validation boundaries
 
+## transformers 5.26.0 and huggingface-hub 2.x — 2026-12-20
+
+Snyk reports an incorrect authorization flaw in the `transformers serve`
+command for every release below 5.25.0. EdgeMesh does not run that command.
+The pin moves from 5.24.1 to 5.26.0. Transformers 5.25.0 and later need
+huggingface-hub 2.4.0 or later and the new package kernels.
+
+pip re-resolved the transformers closure for Windows CPython 3.12 with a
+seven-day age cutoff. huggingface-hub moved to 2.7.0. The new packages are
+httpcore2, httpx2, kernels, tomlkit and truststore. httpcore and httpx left the
+profile, because huggingface-hub 2.x uses httpx2. Four packages stay on their
+earlier pins: mpmath 1.3.0 (sympy needs <1.4), pyvista-validation 0.2.2
+(pyvista pins it), typer 0.28.0 (0.29 needs pydantic) and google-antigravity
+0.1.16 (the Assistant accepts that version only). The profile now has 117 exact
+pins.
+
+A fresh CPython 3.12.10 environment passed `pip check`, all 357 EdgeMesh tests
+(two opt-in native GUI tests skipped) and all 11 MeshTools tests. Cached Depth
+Anything V1 and V2 Large checkpoints loaded offline and inferred finite depth
+for `Images/example.png`. Depth Pro, SAM2.1, DA3 and a live model download were
+not tested.
+
 ## Security remediation — 2026-11-05
 
 osv-scanner flagged six packages in the CPU profile. Each moved to the lowest
