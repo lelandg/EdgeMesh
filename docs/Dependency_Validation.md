@@ -4,7 +4,9 @@
 
 Snyk reports an incorrect authorization flaw in the `transformers serve`
 command for every release below 5.25.0. EdgeMesh does not run that command.
-The pin moves from 5.24.1 to 5.26.0. Transformers 5.25.0 and later need
+The pin moves from 5.24.1 to 5.26.0.
+5.25.0 also clears the flaw. This is Dependabot's routine group update, so it
+keeps the version that Dependabot proposed, which is past the seven-day floor. Transformers 5.25.0 and later need
 huggingface-hub 2.4.0 or later and the new package kernels.
 
 pip re-resolved the transformers closure for Windows CPython 3.12 with a
@@ -19,8 +21,15 @@ pins.
 A fresh CPython 3.12.10 environment passed `pip check`, all 357 EdgeMesh tests
 (two opt-in native GUI tests skipped) and all 11 MeshTools tests. Cached Depth
 Anything V1 and V2 Large checkpoints loaded offline and inferred finite depth
-for `Images/example.png`. Depth Pro, SAM2.1, DA3 and a live model download were
-not tested.
+for `Images/example.png`.
+
+The three Hub calls that EdgeMesh makes were run against the live Hub with
+huggingface-hub 2.7.0. `HfApi().model_info(...).sha` returned a full commit for
+Depth Anything V2 Large and DA3-SMALL. `snapshot_download` fetched `config.json`
+for both into an empty cache and read it back offline. `try_to_load_from_cache`
+found it. `da3_worker.prepare_snapshot` returned the cached DA3-SMALL revision
+with downloads disabled and enabled. A full weight download into an empty cache
+and inference with Depth Pro, SAM2.1 and DA3 were not tested.
 
 ## Security remediation — 2026-11-05
 
