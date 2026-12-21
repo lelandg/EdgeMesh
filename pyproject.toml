@@ -17,7 +17,7 @@ dependencies = [
     "opencv-python==4.14.0.94",
     "pillow==13.0.0",
     "scipy==1.18.1",
-    "scikit-learn==1.9.1",
+    "scikit-learn==1.10.0",
     "shapely==2.2.0",
     "matplotlib==3.11.2",
     "open3d==0.20.0",
@@ -29,9 +29,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-depth = ["torch==2.15.0", "torchvision==0.29.2", "transformers==5.26.0"]
-assistants = ["google-antigravity==0.1.16"]
-spacemouse = ["pygame-ce==2.5.8", "hidapi==0.15.0"]
+depth = ["torch==2.15.0", "torchvision==0.29.2", "transformers==5.27.1"]
+assistants = ["google-antigravity==0.1.24"]
+spacemouse = ["pygame-ce==2.5.8", "hidapi==0.16.0"]
 
 [project.scripts]
 edgemesh = "edgemesh_bootstrap.cli:main"
