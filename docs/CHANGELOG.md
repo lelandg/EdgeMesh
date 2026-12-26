@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.1.4] - 2026-12-26
+
+- Security: the tested Windows dependency set (`constraints/windows-py312.txt`) now uses PyYAML 6.0.5, which fixes slow parsing of crafted YAML numbers.
+
 ## [1.1.3] - 2026-11-09
 
 ### Added
