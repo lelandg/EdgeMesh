@@ -53,7 +53,13 @@ automatic security updates are still off.
 ## Scanner exceptions
 
 A passing scan with an exception is not a scan with zero advisories. To see
-everything, run `osv-scanner scan source --config <empty file>`.
+everything, scan the pinned set with an empty configuration file:
+
+```
+osv-scanner scan source --config <empty file> --no-resolve -L requirements.txt:constraints/windows-py312.txt
+```
+
+`--no-resolve` is needed here for the reason given in `security.yml`.
 
 ### 2026-12-26: Pillow ImageMath (osv-scanner)
 
