@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [1.1.5] - 2026-12-27
+
+- Security update for the HTTP library.
+
+Dependency manifests only, so no council review (local review in a comment). gitleaks ran in the pre-commit hook.
+
+AI-Model: claude-opus-5-6
+
 ## [1.1.4] - 2026-12-26
 
 - Security: the tested Windows dependency set (`constraints/windows-py312.txt`) now uses PyYAML 6.0.5, which fixes slow parsing of crafted YAML numbers.

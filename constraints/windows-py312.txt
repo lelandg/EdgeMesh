@@ -112,7 +112,7 @@ trimesh==4.12.2
 truststore==0.10.5
 typer==0.28.0
 typing-extensions==4.16.0
-urllib3==2.8.0
+urllib3==2.8.1
 vtk==9.7.2
 wcwidth==0.9.6
 werkzeug==3.1.9
