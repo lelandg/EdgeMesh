@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [1.1.6] - 2026-12-31
+
+- Security: the tested Windows dependency set uses fixed releases of httpx2, filelock and anyio.
+
+Dependency manifests only, so no council review (local review in a comment). gitleaks passed. These advisories are listed by the upstream projects but not yet in the GitHub database, so Dependabot and osv-scanner are silent.
+
+AI-Model: claude-opus-5-6
+
 ## [1.1.5] - 2026-12-27
 
 - Security update for the HTTP library.
