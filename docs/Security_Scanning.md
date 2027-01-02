@@ -56,3 +56,11 @@ None is in force, and the `osv-scanner` job's trusted configuration is empty.
 
 The last one, for the Pillow `ImageMath` crash (GHSA-rr9w-vmjp-9cg9), ran from
 2026-12-26 to 2027-01-02. It was deleted when Pillow 13.1.0 shipped the fix.
+
+To add one, put it in that trusted configuration: name one advisory, set
+`ignoreUntil` about 30 days out, and record the evidence here. To see what an
+exception hides, run the scan with an empty configuration file:
+
+```
+osv-scanner scan source --config <empty file> --no-resolve -L requirements.txt:constraints/windows-py312.txt
+```

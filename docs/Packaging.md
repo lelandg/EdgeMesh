@@ -70,7 +70,7 @@ The final build pass corrected two packaging issues: PEP 517 did not add the sou
 To launch the built artifact in a normal user PowerShell session:
 
 ```powershell
-uvx --python 3.12 --exclude-newer "1 week" --from "edgemesh[depth,assistants] @ file:///D:/Documents/Code/GitHub/EdgeMesh/dist/edgemesh-0.6.7-py3-none-any.whl" edgemesh
+uvx --python 3.12 --exclude-newer "1 week" --exclude-newer-package "pillow=2027-01-03T00:00:00Z" --from "edgemesh[depth,assistants] @ file:///D:/Documents/Code/GitHub/EdgeMesh/dist/edgemesh-0.6.7-py3-none-any.whl" edgemesh
 ```
 
 The sandbox could not access uv's default Roaming Python/tool state directories. Its successful test used the existing Python 3.12 interpreter explicitly, task-owned `UV_TOOL_DIR`/`UV_CACHE_DIR`, `--offline`, `--no-config` and the public PyPI index. The generic `--python 3.12` launch commands above were therefore not literally validated in this sandbox. The exact tested command and environment setup have copy buttons in [the launch guide](Packaging.html).
