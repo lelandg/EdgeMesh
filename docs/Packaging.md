@@ -5,8 +5,10 @@ EdgeMesh has standard Python wheel/source distribution metadata and an `edgemesh
 The one-command launch for this local checkout is:
 
 ```powershell
-uvx --python 3.12 --exclude-newer "1 week" --from "D:\Documents\Code\GitHub\EdgeMesh[depth,assistants]" edgemesh
+uvx --python 3.12 --exclude-newer "1 week" --exclude-newer-package "pillow=2027-01-03T00:00:00Z" --from "D:\Documents\Code\GitHub\EdgeMesh[depth,assistants]" edgemesh
 ```
+
+The `--exclude-newer-package` option lets in Pillow 13.1.0, a security release from 2027-01-02. It can be dropped from 2027-01-09.
 
 This requires uv. It creates an isolated Python 3.12 environment, installs the desktop, depth and optional Antigravity SDK dependencies, and opens EdgeMesh. The first run can download large native libraries; subsequent runs reuse uv's cache. Model weights remain separate and use the application's model-management flow. The explicit local source selects this checkout; no public PyPI release is assumed. [Copyable launch and installation commands](Packaging.html).
 

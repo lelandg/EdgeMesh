@@ -45,6 +45,9 @@ version = {attr = "version.__version__"}
 [tool.uv]
 # Prevent dependency resolution from selecting packages younger than one week.
 exclude-newer = "1 week"
+# Security exception: Pillow 13.1.0 (2027-01-02) fixes 68 advisories. The fixed
+# date admits that release only. Delete this from 2027-01-09.
+exclude-newer-package = { pillow = "2027-01-03T00:00:00Z" }
 # Include application changes without traversing environments or model caches.
 cache-keys = [
     { file = "pyproject.toml" },
