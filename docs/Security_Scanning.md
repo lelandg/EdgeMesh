@@ -52,42 +52,15 @@ automatic security updates are still off.
 
 ## Scanner exceptions
 
-A passing scan with an exception is not a scan with zero advisories. To see
-everything, scan the pinned set with an empty configuration file:
+None is in force, and the `osv-scanner` job's trusted configuration is empty.
+
+The last one, for the Pillow `ImageMath` crash (GHSA-rr9w-vmjp-9cg9), ran from
+2026-12-26 to 2027-01-02. It was deleted when Pillow 13.1.0 shipped the fix.
+
+To add one, put it in that trusted configuration: name one advisory, set
+`ignoreUntil` about 30 days out, and record the evidence here. To see what an
+exception hides, run the scan with an empty configuration file:
 
 ```
 osv-scanner scan source --config <empty file> --no-resolve -L requirements.txt:constraints/windows-py312.txt
 ```
-
-`--no-resolve` is needed here for the reason given in `security.yml`.
-
-### 2026-12-26: Pillow ImageMath (osv-scanner)
-
-| Field | Value |
-| --- | --- |
-| Advisory | GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940), published 2026-12-22 |
-| Affected | pillow, every release through 13.0.0, the latest. No fixed release exists. |
-| Impact | Process crash only: `ImageMath` integer `/` or `%` of `INT32_MIN` by `-1`. No confidentiality or integrity impact. |
-| Decision | Accepted; approved by the maintainer on 2026-12-26 |
-| Expires | 2027-01-21 (`ignoreUntil`); the `osv-scanner` job fails again from that date |
-| Where | The trusted configuration written by the `osv-scanner` job in `.github/workflows/security.yml` |
-
-**Not reachable.** The crash needs code that evaluates an integer `ImageMath`
-division or modulo on an untrusted mode-`I` image.
-
-- No source file or manifest in this repository mentions `ImageMath`.
-- Within Pillow 13.0.0 itself, only `ImageMath.py` refers to the module, so
-  opening or converting an image does not reach it.
-- No other installed package in the maintainer's EdgeMesh environment refers
-  to `ImageMath` (searched 2026-12-26).
-
-**Why it is ignored:** Pillow is a base dependency, so the advisory failed the
-`osv-scanner` job on `main` and on every pull request, where it would hide a
-new finding.
-
-**Clears when** Pillow publishes a fixed release. Raise `pillow` to the lowest
-fixed version in `pyproject.toml` and `constraints/windows-py312.txt`, and
-delete the ignore.
-
-**Re-trace before** renewing the exception, or when code or a dependency that
-uses `ImageMath` is added.

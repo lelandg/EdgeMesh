@@ -11,7 +11,7 @@ numpy
 matplotlib
 PySide6==6.12.1
 transformers
-pillow
+pillow>=13.1.0  # 68 advisories fixed only in 13.1.0
 scipy
 open3d
 pyvista

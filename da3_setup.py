@@ -12,6 +12,10 @@ import sys
 
 SOURCE_REVISION = "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4"
 SOURCE_URL = f"https://github.com/ByteDance-Seed/Depth-Anything-3/archive/{SOURCE_REVISION}.zip"
+# Security floor: Pillow 13.1.0 fixes 68 advisories. The date lets that release in
+# before it is a week old; install() uses the rolling cutoff once that is later.
+PILLOW_FLOOR = "pillow>=13.1.0"
+PILLOW_CUTOFF = datetime(2027, 1, 3, tzinfo=timezone.utc)
 
 
 def install(root, uv, python="3.12"):
@@ -25,7 +29,9 @@ def install(root, uv, python="3.12"):
         raise RuntimeError(f"Existing unmanaged environment at {folder}. Select a different --root.")
     logs = root / "logs"
     logs.mkdir(parents=True, exist_ok=True)
-    cutoff = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+    week_ago = datetime.now(timezone.utc) - timedelta(days=7)
+    cutoff = week_ago.isoformat()
+    pillow_cutoff = max(week_ago, PILLOW_CUTOFF).isoformat()
     environment = os.environ.copy()
     environment["UV_CACHE_DIR"] = str(root / "cache" / "uv-da3")
     environment.pop("PYTHONPATH", None)
@@ -41,9 +47,11 @@ def install(root, uv, python="3.12"):
             command([uv, "venv", "--python", python, str(folder)])
             marker.write_text(json.dumps({"source_revision": SOURCE_REVISION}), encoding="utf-8")
         # The source archive is immutable and older than seven days. uv enforces
-        # the same minimum age on every resolved package, including build tools.
+        # the same minimum age on every resolved package, including build tools,
+        # except the Pillow security release above.
         command([uv, "pip", "install", "--python", str(executable),
-                 "--exclude-newer", cutoff, SOURCE_URL, "opencv-python<4.12", "addict==2.4.0"])
+                 "--exclude-newer", cutoff, "--exclude-newer-package", f"pillow={pillow_cutoff}",
+                 SOURCE_URL, PILLOW_FLOOR, "opencv-python<4.12", "addict==2.4.0"])
         command([str(executable), "-I", "-c",
                  "from depth_anything_3.api import DepthAnything3; import torch; "
                  "print('DA3 runtime import passed; CUDA available:', torch.cuda.is_available())"])
