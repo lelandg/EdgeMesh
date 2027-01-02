@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [1.1.7] - 2027-01-02
+
+- Security update for the Pillow image library.
+
+Council review: astra and neon on aa4a855. neon clean; astra found the one-week launch conflict, fixed in dd9c9e9. Second pass on 11ef69e: astra asked for a floor in `requirements.txt`, and both asked for tests of the DA3 installer; both done in a260014. gitleaks passed. osv-scanner with no exceptions: no issues found.
+
+AI-Model: claude-opus-5-6
+
 ## [1.1.6] - 2026-12-31
 
 - Security: the tested Windows dependency set uses fixed releases of httpx2, filelock and anyio.
